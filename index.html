@@ -317,12 +317,12 @@ table.mistakes td{vertical-align:top}.sktab td:nth-child(4){white-space:nowrap}.
   <aside class="side" id="side"></aside>
 </div>
 <script>
-(function(){var n=0;function show(m){if(n++>3)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff;color:#900;border:3px solid #c00;border-radius:10px;padding:10px;font:14px/1.4 sans-serif;white-space:pre-wrap;word-break:break-word';d.textContent='Numbervale problem (build 21 Dec b) - please send a photo of this: '+m;(document.body||document.documentElement).appendChild(d)}
+(function(){var n=0;function show(m){if(n++>3)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#fff;color:#900;border:3px solid #c00;border-radius:10px;padding:10px;font:14px/1.4 sans-serif;white-space:pre-wrap;word-break:break-word';d.textContent='Numbervale problem (build 21 Dec c) - please send a photo of this: '+m;(document.body||document.documentElement).appendChild(d)}
 window.addEventListener('error',function(e){var st=e.error&&e.error.stack?String(e.error.stack).split('\n').slice(0,4).join(' | '):'';show((e.message||'error')+' [line '+e.lineno+':'+e.colno+'] '+st)});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('promise: '+(r&&r.message?r.message+' '+String(r.stack||'').split('\n').slice(0,3).join(' | '):String(r)))})})();
 </script>
 <script>
-{
+(function(){
 /* ---------- helpers ---------- */
 const R=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
 const pick=a=>a[R(0,a.length-1)];
@@ -2042,7 +2042,7 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
 function start(data){let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=data&&data.hero!==undefined?data:saved&&saved.sk?saved:{hero:null};if(S.hero&&S.view==='battle'&&!S.battle)S.view='tabs';if(S.hero&&S.view==='mg'){S.view='tabs';S.mg=null;S.tab='games'}if(S.hero&&S.view==='chest'&&!S.chestRes)S.view='tabs';render();window.claude?.hot?.snapshot?.(()=>S)}
 const hot=window.claude?.hot;if(hot&&hot.ready)hot.ready(start);else start(hot?.data??{});
 setTimeout(bkInit,0);
-}
+})();
 </script>
 </body>
 </html>
